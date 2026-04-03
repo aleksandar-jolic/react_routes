@@ -1,0 +1,47 @@
+import { useNavigate } from 'react-router-dom';
+
+function Home() {
+    const navigate = useNavigate();
+
+    function handleContactCall() {
+        return ( 
+            navigate("/contact")
+         );
+    }
+    
+    return ( <div className="container py-4">
+      <h1 className="text-center mb-4">
+        <i className="bi bi-house-door-fill me-2"></i>Home Page
+      </h1>
+      <div
+        className="border rounded shadow p-4"
+        style={{ textAlign: "left" }}
+      >
+        <p>Welcome to the React Router demo!</p>
+        <h4 className="mt-4">
+          <i className="bi bi-shield-lock-fill me-2"></i>Try Role-Based Access
+        </h4>
+        <p>Login as either:</p>
+        <ul>
+          <li>
+            <strong>Admin</strong> <i className="bi bi-person-gear ms-1"></i> -
+            Access admin dashboard and user management
+          </li>
+          <li>
+            <strong>Customer</strong>{" "}
+            <i className="bi bi-person-badge ms-1"></i> - Access customer portal
+            features
+          </li>
+        </ul>
+        <p>Try accessing /admin or /customer-portal with different roles!</p>
+        <div className="mb-4">
+            <button onClick={handleContactCall} className="btn btn-primary me-2">
+                Go to contact page
+            </button>
+        </div>
+      </div>
+    </div>
+     );
+}
+
+export default Home;
